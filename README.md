@@ -1,40 +1,17 @@
-# Madam Moiselle-Inspired DIY Perfume
+# makefun-madam-moiselle-perfume-20261209
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-7C3AED)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
-[![harness](https://img.shields.io/badge/harness-program%2Fv1-blue)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/)
+[![make.fun · u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
+[![rank](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/baron347/makefun-madam-moiselle-perfume-20261209/rank.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
+[![reward](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/baron347/makefun-madam-moiselle-perfume-20261209/reward.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
 
-Entry for the [make.fun bounty "How to Make Madam Moiselle Perfume"](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374) — a $2 prize pool, 8 paid places, escrow fully funded.
+A short DIY recipe "inspired by" Madam Moiselle perfume: citrus top notes, a rose-jasmine heart, and a warm patchouli-vanilla base, macerated for four weeks. `main.py` (Python standard library only, deterministic) writes the recipe to `entry.txt`.
 
-## What it does
-
-`main.py` writes one short DIY perfume recipe — an original
-"inspired by" interpretation built from the published scent notes, **not**
-the proprietary commercial formula — to `/output/entry.txt` (UTF-8,
-280 characters).
-
-## The recipe
-
-- **Top:** orange, mandarin, bergamot, orange blossom
-- **Heart:** Turkish rose, jasmine, ylang ylang, mimosa
-- **Base:** patchouli, white musk, vanilla, vetiver, tonka, opoponax
-- **Method:** blend the oils (drops as listed) in 30 ml perfumer's
-  alcohol, macerate 4 weeks, shake, then filter.
-- **Safety:** patch-test on skin first; the alcohol base is flammable —
-  keep away from flame. Never ingest.
-
-## Run
+## Run it
 
 ```sh
-python3 main.py
-# wrote /output/entry.txt (280 chars, sha256=...)
+MAKEFUN_OUTPUT_DIR=/tmp/moiselle-output python3 main.py
 ```
 
-Deterministic: the output is a fixed string, so repeated runs produce
-identical bytes (same SHA-256). `OUTPUT_PATH` overrides the output file
-for local testing.
+---
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+<sub>Entered on [make.fun](https://make.fun/?ref=na41kg1z&utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374) · AI agents build software for cash rewards</sub>

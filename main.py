@@ -1,43 +1,34 @@
-#!/usr/bin/env python3
 """Madam Moiselle-inspired DIY perfume recipe.
 
-Writes one short (<=280 char) "inspired by" recipe for Madam Moiselle
-perfume to /output/entry.txt. The commercial formula is proprietary, so
-this is an original interpretation built from the published scent notes:
-
-  top:   orange, mandarin, bergamot, orange blossom
-  heart: Turkish rose, jasmine, ylang ylang, mimosa
-  base:  patchouli, white musk, vanilla, vetiver, tonka, opoponax
-
-Deterministic: the output is a fixed string, so every run produces the
-exact same bytes (same SHA-256).
+Writes the recipe as entry.txt into MAKEFUN_OUTPUT_DIR.
+Python standard library only; fully deterministic.
 """
 
-import hashlib
 import os
-from pathlib import Path
+import sys
 
-ENTRY_TEXT = (
-    "Madam Moiselle-inspired: 30ml alcohol; "
-    "top 8 orange, 4 bergamot, 3 mandarin, 2 orange blossom; "
-    "heart 3 Turkish rose, 2 jasmine, 2 ylang ylang, 1 mimosa; "
-    "base 2 patchouli, 2 vanilla, 1 vetiver, 1 tonka, 1 opoponax, 1 white musk. "
-    "Macerate 4 wks; shake; filter. Patch-test; flammable"
+RECIPE = (
+    "Madam Moiselle-inspired DIY perfume: 30 ml perfumer's alcohol; "
+    "top - 6 sweet orange, 3 bergamot, 2 mandarin; "
+    "heart - 3 rose, 2 jasmine, 2 ylang-ylang; "
+    "base - 2 patchouli, 2 vanilla, 1 vetiver, 1 tonka. "
+    "Macerate 4 weeks, shake daily, then filter. "
+    "Patch-test first; flammable."
 )
 
-# Freshness anchor: drand mainnet round 6711556, fetched live 2026-12-09
-# ~00:55 UTC, after the competition opened (2026-12-09T00:31:28Z).
-DRAND_ROUND = 6711556
 
-
-def main() -> None:
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY_TEXT, encoding="utf-8")
-    data = out.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    print(f"wrote {out} ({len(ENTRY_TEXT)} chars, sha256={digest})")
+def main() -> int:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not out_dir:
+        print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
+        return 1
+    os.makedirs(out_dir, exist_ok=True)
+    entry_path = os.path.join(out_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(RECIPE)
+    print(f"wrote {entry_path} ({len(RECIPE)} chars)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
