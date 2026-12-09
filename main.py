@@ -18,6 +18,9 @@ RECIPE = (
 
 
 def main() -> int:
+    if not 1 <= len(RECIPE) <= 280:
+        print(f"recipe is {len(RECIPE)} chars, must be 1-280", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out_dir:
         print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
